@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --bg-top: #1f0d14;
+  --bg-bottom: #0b0d14;
+  --card-grad-1: #3b121c;
+  --card-grad-2: #12261e;
+  --accent: #fbbf24;
+  --accent-soft: rgba(251, 191, 36, 0.32);
+  --text-main: #fffbeb;
+  --text-muted: #d6d3d1;
+}
+
+.theme-cozy {
+  --bg-top: #29130c;
+  --bg-bottom: #120907;
+  --card-grad-1: #4a1914;
+  --card-grad-2: #24110e;
+  --accent: #f59e0b;
+  --accent-soft: rgba(245, 158, 11, 0.36);
+  --text-main: #fef3c7;
+  --text-muted: #e7e5e4;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: radial-gradient(circle at top, var(--bg-top) 0%, var(--bg-bottom) 78%);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background 0.35s ease;
+}
+
+@keyframes pulseLight {
+  0% {
+    opacity: 0.42;
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes driftDown {
+  0% {
+    transform: translate3d(0, -24px, 0);
+  }
+  100% {
+    transform: translate3d(28px, 106vh, 0);
+  }
+}
+
+@keyframes starGlow {
+  0% {
+    transform: scale(0.96) rotate(-3deg);
+  }
+  100% {
+    transform: scale(1.1) rotate(3deg);
+  }
+}
+
+.animate-pulse-light {
+  animation: pulseLight 1.7s infinite alternate ease-in-out;
+}
+
+.animate-snow-drift {
+  animation: driftDown linear infinite;
+}
+
+.animate-star-glow {
+  animation: starGlow 2s infinite alternate ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-light,
+  .animate-snow-drift,
+  .animate-star-glow {
+    animation: none !important;
+  }
+}
